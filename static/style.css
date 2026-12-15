@@ -1,0 +1,399 @@
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/barlow-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/barlow-latin-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/static/fonts/barlow-latin-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/fonts/barlow-latin-700.woff2") format("woff2");
+}
+
+:root {
+  --bg: #090b0e;
+  --panel: #14181f;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f6f3ec;
+  --muted: #a7b0bb;
+  --faint: #7e8792;
+  --yellow: #fccc0a;
+  --warn: #e6b35a;
+}
+
+* {
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: "Barlow", "Liberation Sans", "DejaVu Sans", sans-serif;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 0.92fr) auto;
+  gap: 1.05vh;
+  padding: 0 1.5vw 1vh;
+  border-top: 8px solid var(--yellow);
+  overflow: hidden;
+  user-select: none;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2vw;
+  padding-top: 1vh;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: var(--yellow);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+
+.mini-bullets {
+  display: flex;
+  gap: 0.35rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mini {
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.15rem 0 0;
+  font-size: clamp(2rem, 3.5vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.sub {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+}
+
+.clock-block {
+  text-align: right;
+}
+
+.clock {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(4rem, 7.6vw, 7.2rem);
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  font-weight: 500;
+}
+
+.subway {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1vw;
+  min-height: 0;
+}
+
+.direction {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.3vh 1.25vw 1vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.direction.manhattan {
+  box-shadow: inset 5px 0 0 #9bb0c4;
+}
+
+.dir-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.55vh;
+  margin-bottom: 0.4vh;
+}
+
+.dir-head h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bound {
+  margin: 0;
+  color: var(--faint);
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trains {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+  min-height: 0;
+}
+
+.train {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bullet {
+  width: clamp(2.7rem, 5.4vh, 4.4rem);
+  height: clamp(2.7rem, 5.4vh, 4.4rem);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vh, 2.3rem);
+  flex: none;
+}
+
+.mins {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.mins .num {
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vh, 4.7rem);
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+
+.mins .num.now {
+  font-size: clamp(2.2rem, 5vh, 3.9rem);
+  letter-spacing: -0.03em;
+}
+
+.mins .unit,
+.card-mins .unit {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(1rem, 1.8vh, 1.45rem);
+}
+
+.empty {
+  margin: auto 0;
+  color: var(--muted);
+  font-size: clamp(1.35rem, 2.4vh, 2rem);
+  font-weight: 500;
+}
+
+.empty.warn {
+  color: var(--warn);
+}
+
+.commute-wrap {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55vh;
+}
+
+.commute-head h2 {
+  margin: 0;
+  color: var(--faint);
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.commutes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1vw;
+  min-height: 0;
+  flex: 1;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  padding: 1.15vh 1.05vw 1vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.card-mode {
+  margin: 0;
+  color: var(--yellow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: clamp(0.8rem, 1.15vw, 0.98rem);
+}
+
+.card-label {
+  margin: 0.12rem 0 0;
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.card-detail {
+  margin: 0.08rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 500;
+}
+
+.card-mins {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+}
+
+.card-mins .num {
+  font-size: clamp(2.8rem, 5.6vh, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-summary {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.02rem, 1.55vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-times {
+  margin: 0.22rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+  font-weight: 500;
+}
+
+.card-error,
+.card-wait {
+  margin: 0.55rem 0 0;
+  color: var(--warn);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.card-note {
+  margin: 0.25rem 0 0;
+  color: var(--warn);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 500;
+}
+
+.card-quiet {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.card-updated {
+  margin: 0.35rem 0 0;
+  color: var(--faint);
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  margin: 0;
+  color: var(--faint);
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 500;
+}
+
+.status.warn {
+  color: var(--warn);
+}
+
+@media (max-width: 900px), (orientation: portrait) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .subway,
+  .commutes {
+    grid-template-columns: 1fr;
+  }
+}

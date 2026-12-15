@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 Av · Astoria</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <p class="eyebrow">
+        <span id="station">30 Av</span>
+        <span id="service" class="mini-bullets"></span>
+      </p>
+      <h1 id="place-title">Home</h1>
+      <p id="place-sub" class="sub">Astoria</p>
+    </div>
+    <div class="clock-block">
+      <p id="clock" class="clock">–:––</p>
+      <p id="clock-date" class="clock-date"></p>
+    </div>
+  </header>
+  <main id="subway" class="subway" aria-live="polite"></main>
+  <section class="commute-wrap" aria-label="Door to door">
+    <div class="commute-head">
+      <h2>From here</h2>
+    </div>
+    <div id="commutes" class="commutes"></div>
+  </section>
+  <p id="status" class="status"></p>
+  <script id="boot" type="application/json"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

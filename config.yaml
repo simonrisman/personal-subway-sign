@@ -1,0 +1,78 @@
+# Personal subway sign
+#
+# This is the file you edit. Restart after a change:
+#   sudo systemctl restart wallsign
+#
+# Three things live here:
+#   1. subway.directions   which platform, and one direction or both
+#   2. destinations        the transit and drive cards
+#   3. refresh             how often those cards update, and the quiet hours
+
+place:
+  # The big name in the corner, and the smaller line under it.
+  title: "Home"
+  subtitle: "Queens"
+
+home:
+  # Street address used as the origin of every commute. Not the station name.
+  address: "1 Example Avenue, Queens, NY 11101"
+
+subway:
+  station_name: "30 Av"
+  # N/Q/R/W realtime feed. No API key.
+  feed_url: "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-nqrw"
+  # Quote the letters. In YAML a bare N means false.
+  service_lines: ["N", "W"]
+  max_trains: 6
+  horizon_minutes: 180
+  # One block per direction you want on the board.
+  # The feed uses the platform id, not the parent station id.
+  # At 30 Av the parent is R04. R04S is Manhattan-bound. R04N is the other platform.
+  # Leave the second block commented to show one direction. Uncomment it for both.
+  # Do not put both platforms in a single stop_ids list.
+  directions:
+    - id: manhattan
+      label: "Manhattan"
+      stop_ids: ["R04S"]
+    # - id: other
+    #   label: "Other way"
+    #   stop_ids: ["R04N"]
+
+refresh:
+  # How often the browser asks the Pi for a new board.
+  page_seconds: 30
+  # How often the Pi downloads the subway feed. This keeps running overnight.
+  subway_seconds: 20
+  # Default interval for a transit card that does not set its own refresh_seconds.
+  # Google is only called outside the quiet hours below.
+  routes_seconds: 300
+  # No Google calls in [quiet_start, quiet_end), America/New_York.
+  # "00:00" is midnight. "09:00" is 9:00 AM. 8:59 is still quiet. 9:00 is not.
+  quiet_start: "00:00"
+  quiet_end: "09:00"
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+# mode is transit or drive. Drive uses live traffic.
+# label is the big name on the card. detail is the smaller line.
+# address is what Google geocodes. Give a drive card its own refresh_seconds
+# if it should not share the transit interval.
+destinations:
+  - id: downtown
+    label: "Downtown"
+    detail: "Transit"
+    address: "Times Square, New York, NY"
+    mode: transit
+  - id: office
+    label: "Office"
+    detail: "Transit"
+    address: "Grand Central Terminal, New York, NY"
+    mode: transit
+  - id: airport
+    label: "Airport"
+    detail: "Drive"
+    address: "LaGuardia Airport"
+    mode: drive
+    refresh_seconds: 1800

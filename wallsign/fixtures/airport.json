@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {
+      "duration": "1080s",
+      "staticDuration": "840s",
+      "distanceMeters": 9800
+    }
+  ]
+}

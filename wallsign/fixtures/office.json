@@ -1,0 +1,24 @@
+{
+  "routes": [
+    {
+      "duration": "1680s",
+      "legs": [
+        {
+          "steps": [
+            {"travelMode": "WALK", "staticDuration": "360s"},
+            {
+              "travelMode": "TRANSIT",
+              "staticDuration": "1100s",
+              "transitDetails": {
+                "headsign": "Coney Island-Stillwell Av",
+                "stopDetails": {"arrivalStop": {"name": "Lexington Av/59 St Station"}},
+                "transitLine": {"name": "Broadway Express", "nameShort": "N"}
+              }
+            },
+            {"travelMode": "WALK", "staticDuration": "180s"}
+          ]
+        }
+      ]
+    }
+  ]
+}
